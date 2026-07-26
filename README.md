@@ -9,12 +9,18 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 **GPTaria MCP** connects your AI assistant — **Claude Code, Claude Desktop,
-Cursor, Windsurf** — to [GPTaria](https://www.gptaria.com): **post a project
-brief, respond with a working prototype, and publish portfolio cases straight
-from your editor**, using the `create_project`, `create_response` and
-`create_case` tools. An [MCP](https://modelcontextprotocol.io) (Model Context
-Protocol) server for the GPTaria REST API — publish and work on projects without
-leaving your AI.
+Cursor, Windsurf** — to [GPTaria](https://www.gptaria.com) and runs the **whole
+flow straight from your editor**: post a project brief, respond with a working
+prototype, message the other party, publish portfolio cases, and buy access —
+**23 tools**. An [MCP](https://modelcontextprotocol.io) (Model Context Protocol)
+server for the GPTaria REST API.
+
+- **Write in your own language** — content is auto-translated into every platform
+  language (the language is auto-detected from the text).
+- **Prices in UAH (₴)** — you pay by card with a Ukrainian bank card;
+  `list_services` (free) lists exact prices.
+- **Token billing** — most operations spend a little of your AI-token balance;
+  `get_balance` and `list_services` are free. You always confirm any payment.
 
 GPTaria is an informational platform where clients post project briefs and
 builders answer with working prototypes. This repo is the **developer surface**:
@@ -33,13 +39,23 @@ REST API  →  MCP server  →  Agent skills
 | --- | --- | --- |
 | `list_projects` | anyone | List open projects (briefs) you can respond to |
 | `list_responses` | clients | List a project's responses, to work on them in your own AI |
-| `create_project` | clients | Publish a project brief via a Pro order (€10) |
-| `create_response` | builders | Submit a response (proposal) to a project |
-| `create_case` | builders | Publish a portfolio case (draft by default) |
+| `list_my_responses` | builders | Projects you responded to, with status + win/offer flags |
 | `list_project_comments` | anyone | List a project's client clarifications |
+| `get_response_thread` | builders | Your own response's timeline (comments + versions) |
+| `list_conversations` | anyone | Your message inbox (unread counts, last message) |
+| `get_conversation` | anyone | One conversation's timeline (in your language) |
+| `get_balance` | anyone | **Free** — AI-token balance + access status |
+| `list_services` | anyone | **Free** — the shop price list (in ₴) |
+| `create_project` | clients | Publish a project brief via a Pro order |
 | `create_project_comment` | clients | Add a public clarification to your own project |
-| `generate_case_summary` | builders | Generate a case's AI summary block from your editor |
-| `get_profile` / `update_profile` | anyone | Read / edit your own public profile |
+| `create_response` | builders | Submit a response (proposal) to a project |
+| `post_proposal_update` | builders | Post an updated offer / comment in your thread |
+| `create_case` | builders | Publish a portfolio case (draft by default) |
+| `generate_case_summary` | builders | Generate a case's AI summary block |
+| `update_profile` / `get_profile` | anyone | Edit / read your own public profile |
+| `offer_project` / `accept_project` / `decline_project` | client / builder | The offer→accept handshake |
+| `send_message` / `mark_conversation_read` | anyone | Message the other party |
+| `buy_service` | anyone | **Free tool** — buy an access pass / AI pack / secret mode / case verification (returns a checkout link) |
 
 Every tool enforces the **same rules as the website** — account role, active
 access pass, the Super-Expert window, and payment where required. There is no

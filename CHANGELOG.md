@@ -6,6 +6,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-07-26
+
+### Added
+- Full **23-tool** surface at parity with the hosted HTTP MCP: `get_balance`,
+  `list_services` (shop price list), `buy_service` (access passes / AI packs /
+  secret mode / case verification), and messaging (`list_conversations`,
+  `get_conversation`, `send_message`, `mark_conversation_read`).
+
+### Changed
+- **Prices in UAH (₴) only** — no EUR; the user pays by card with a Ukrainian
+  bank card (the tool copy no longer says "monobank", since any Ukrainian card
+  works). Use `list_services` for exact prices.
+- **Write in your own language** — content is auto-translated into every platform
+  language and the source language is auto-detected from the text, so
+  `source_language` is only a hint.
+- Token billing: most operations spend a small amount of AI tokens (real AI cost
+  ×3 + a small MCP usage fee); `get_balance` and `list_services` are free.
+
 ## [0.2.2] — 2026-07-19
 
 ### Changed
