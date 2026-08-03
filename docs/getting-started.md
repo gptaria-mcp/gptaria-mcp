@@ -131,7 +131,7 @@ installs them for you.
 | `mark_conversation_read` | anyone | Clear a conversation's `unread_count`. |
 | `create_case` | builders | Publish a portfolio case (dev.to-style Markdown). Draft by default. |
 | `generate_case_summary` | builders | Generate a case's AI summary block from its body (owner-only, metered). |
-| `update_profile` | anyone | Edit your own public profile (partial update). |
+| `update_profile` | anyone | Edit your own profile (partial update) — public fields plus two account settings: `preferred_language` (the language GPTaria writes to you in) and `notification_categories` (which project categories you get new-project alerts about). |
 | `buy_service` | anyone | Buy a shop service and get a `checkout_url`: `day_pass`, `pass_30`, `super_expert`, `ai_pack_s\|m\|l`, `secret_mode` (needs a project `target`), `case_verification` (needs a case `target`). A valid `promo_code` activates it free. |
 
 Every tool enforces the **same rules as the website** — account role, active

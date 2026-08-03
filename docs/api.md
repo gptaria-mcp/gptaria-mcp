@@ -358,7 +358,7 @@ Body:
 
 ## `GET /me`
 
-Read your own public profile. Scope: `profile:read`.
+Read your own profile and account settings. Scope: `profile:read`.
 
 ```json
 { "sandbox": false, "data": {
@@ -366,8 +366,15 @@ Read your own public profile. Scope: `profile:read`.
   "bio_source_language": "uk", "avatar_url": "…", "role": "builder",
   "github_handle": "…", "working_languages": ["en","uk"], "country_code": "UA",
   "contacts": { "telegram": "…", "x": "…", "linkedin": "…" },
+  "preferred_language": "uk",
+  "notification_categories": ["software","devops"],
   "profile_url": "https://www.gptaria.com/builder/…" } }
 ```
+
+`preferred_language` is the language GPTaria writes to you in (emails, site and
+Telegram notifications) — not the same as `bio_source_language`, which describes
+one text. `notification_categories` are the project categories you get a new-project
+alert about; they also decide where clients find you in the catalog.
 
 ## `PATCH /me`
 
@@ -388,6 +395,16 @@ Body (all optional):
 | `working_languages` | string[] | 2-letter codes, ≤8 |
 | `country_code` | string | 2-letter ISO |
 | `contact_telegram` / `contact_x` / `contact_linkedin` | string | public contacts |
+| `preferred_language` | language code | language of your emails and notifications |
+| `notification_categories` | string[] | project categories to be alerted about — **replaces the whole set**; `[]` turns alerts off |
+
+Categories (same list everywhere in the API): `software`, `devops`, `video`,
+`audio`, `image`, `content`, `marketing`, `social`, `other`. An unknown slug is a
+`422 invalid_body`, never a silent drop — read the current set with `GET /me`
+first and send it back together with the additions.
+
+Avatar is still web-only: `avatar_url` is read-only here, the file is uploaded on
+the website (account menu → profile).
 
 ```json
 { "ok": true, "sandbox": false, "data": { "handle": "…", "bio": "…" } }

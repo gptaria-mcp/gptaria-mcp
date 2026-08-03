@@ -67,8 +67,12 @@ function ok(data) {
   return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
 }
 
-const LANGS = ['en', 'ru', 'uk', 'el'];
-const server = new McpServer({ name: 'gptaria', version: '0.4.0' });
+// 9 системных языков (EU-волна 1 доехала сюда только в 0.5.0).
+const LANGS = ['en', 'ru', 'uk', 'el', 'de', 'fr', 'es', 'it', 'nl'];
+// Категории проектов — держать в синхроне с lib/storms/categories.ts в приложении.
+// 'devops' здесь отсутствовал до 0.5.0.
+const CATEGORIES = ['software', 'devops', 'video', 'audio', 'image', 'content', 'marketing', 'social', 'other'];
+const server = new McpServer({ name: 'gptaria', version: '0.5.0' });
 
 // ── Reads ──────────────────────────────────────────────────────────────────
 server.registerTool(
@@ -159,9 +163,7 @@ server.registerTool(
       description: z.string().min(50).max(2000).describe('What needs to be built'),
       source_language: z.enum(LANGS).default('en').describe('Hint only — auto-detected from the brief; write in the user’s own language'),
       budget: z.number().int().min(0).optional().describe('Whole units of the work budget (peer-to-peer); omit = negotiable'),
-      category: z
-        .enum(['software', 'video', 'audio', 'image', 'content', 'marketing', 'social', 'other'])
-        .optional(),
+      category: z.enum(CATEGORIES).optional(),
       promo_code: z.string().max(64).optional().describe('Optional promo code — a valid code publishes it free (no checkout_url); ask the user before paying'),
     },
   },
@@ -377,7 +379,7 @@ server.registerTool(
   {
     title: 'Update your profile',
     description:
-      'Fill out / edit your own GPTaria public profile. Partial update — pass only the fields to change; an empty string clears a field (except handle). Write `bio` in the user’s OWN language — it is moderated then auto-translated into every language (uses AI tokens); the language is auto-detected. Avatar photo is set on the website. A sandbox key validates without persisting.',
+      'Fill out / edit your own GPTaria profile — public fields plus two account settings: preferred_language (the language GPTaria writes to the user in: emails, site and Telegram notifications) and notification_categories (which project categories they get new-project alerts about; it REPLACES the whole set, so read get_profile first). Partial update — pass only the fields to change; an empty string clears a field (except handle). Write `bio` in the user’s OWN language — it is moderated then auto-translated into every language (uses AI tokens); the language is auto-detected. Avatar photo is set on the website. A sandbox key validates without persisting.',
     inputSchema: {
       display_name: z.string().max(80).optional().describe('Your public display name'),
       handle: z.string().regex(/^[a-z0-9_]{3,20}$/).optional().describe('URL handle: 3–20 chars, lowercase letters, digits, underscore'),
@@ -389,6 +391,12 @@ server.registerTool(
       contact_telegram: z.string().max(100).optional().describe('Public Telegram handle'),
       contact_x: z.string().max(100).optional().describe('Public X (Twitter) handle'),
       contact_linkedin: z.string().max(200).optional().describe('Public LinkedIn handle or URL'),
+      preferred_language: z.enum(LANGS).optional().describe('Language GPTaria writes to the user in: emails, site and Telegram notifications'),
+      notification_categories: z
+        .array(z.enum(CATEGORIES))
+        .max(CATEGORIES.length)
+        .optional()
+        .describe('Get an email + Telegram alert when a new project appears in these categories. REPLACES the whole set; [] turns alerts off'),
     },
   },
   async (body) => ok(await api('/me', { method: 'PATCH', body: JSON.stringify(body) })),

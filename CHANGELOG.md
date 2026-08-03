@@ -6,6 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-08-03
+
+### Added
+- `update_profile` now also sets two account settings that previously required
+  the website: **`preferred_language`** (the language GPTaria writes to you in —
+  emails, site and Telegram notifications) and **`notification_categories`**
+  (the project categories you get a new-project alert about). `get_profile`
+  returns both. The categories array **replaces the whole set**; `[]` turns
+  alerts off, and an unknown category is a `422`, never a silent drop.
+
+### Fixed
+- Project categories now include **`devops`** — it was missing from the
+  hand-written list, so `create_project` rejected a category the platform
+  actually supports.
+- `LANGS` covers all **9** system languages (de, fr, es, it, nl were missing),
+  matching the hosted MCP.
+
 ## [0.4.0] — 2026-07-26
 
 ### Added
