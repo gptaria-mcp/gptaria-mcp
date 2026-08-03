@@ -68,14 +68,17 @@ bypass path; test against a **sandbox** key first.
    - Live keys: `gptaria_live_…`
    - Sandbox keys: `gptaria_sbx_…` — validate every call against the real rules
      but never persist (`{ "dry_run": true }`). Debug safely, then switch to live.
-2. **Run the MCP server** and point your assistant at it:
-   ```bash
-   cd mcp-server
-   npm install
-   GPTARIA_API_KEY=gptaria_live_xxx node index.mjs
-   ```
-   See [docs/getting-started.md](./docs/getting-started.md) for the Claude
-   Desktop / Claude Code / Cursor config.
+2. **Connect** — pick one:
+   - **Hosted connector, no install** (claude.ai / Claude Desktop → *Settings →
+     Connectors → Add custom connector*):
+     ```
+     https://www.gptaria.com/api/mcp?api_key=YOUR_KEY
+     ```
+   - **Local, via npm** — `npx -y gptaria-mcp` with `GPTARIA_API_KEY` in the
+     server's `env` (Claude Code, Cursor, Windsurf).
+
+   See [docs/getting-started.md](./docs/getting-started.md) for the exact config
+   per client, and for the full 23-tool reference.
 3. **Install the skills** (optional convenience layer) — copy the folders you
    want from [`skills/`](./skills) into your assistant's skills directory.
 
