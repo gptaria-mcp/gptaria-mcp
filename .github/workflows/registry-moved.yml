@@ -34,8 +34,9 @@ jobs:
           tar xzf "$archive" mcp-publisher
 
       - run: ./mcp-publisher login github-oidc
-      - name: Deprecate every version
+      - name: Deprecate version 0.2.1
         run: |
-          ./mcp-publisher status --status deprecated --all-versions \
+          # The command asks for confirmation; the version is named explicitly.
+          echo y | ./mcp-publisher status --status deprecated \
             --message "GPTaria is now Protolancer. Use io.github.protolancer/protolancer-mcp (npm: protolancer-mcp) with a new key from https://www.protolancer.com" \
-            io.github.gptaria-mcp/gptaria-mcp
+            io.github.gptaria-mcp/gptaria-mcp 0.2.1
