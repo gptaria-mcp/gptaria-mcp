@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-22
+
+### Changed
+- **GPTaria is now Protolancer.** This last version starts `protolancer-mcp`.
+  GPTaria API keys no longer work: with an old key every tool answers with the
+  steps to create a new one. A new key works in `GPTARIA_API_KEY` too.
+
 ## [0.5.0] — 2026-08-03
 
 ### Added
